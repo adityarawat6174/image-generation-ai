@@ -1,0 +1,25 @@
+from diffusers import StableDiffusionPipeline
+import torch
+
+# Your prompt
+prompt = "Steve Jobs eating an apple"
+
+# Load model
+pipe = StableDiffusionPipeline.from_pretrained(
+    "runwayml/stable-diffusion-v1-5",
+    torch_dtype=torch.float32,
+    safety_checker=None
+)
+
+# Move to Apple GPU
+pipe = pipe.to("mps")
+pipe.enable_attention_slicing()
+
+# Generate image
+with torch.no_grad():
+    image = pipe(prompt).images[0]
+
+# Save image
+image.save("final.png")
+
+print("✅ Image saved as final.png")
